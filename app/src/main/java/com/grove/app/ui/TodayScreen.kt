@@ -150,7 +150,7 @@ fun TodayScreen(data: AppData, go: (Screen) -> Unit, tab: (Screen) -> Unit) {
                             Store.update(context) { Logic.toggleTask(it, t.id, LocalDateTime.now()) }
                         })
                         Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
-                            ItemTitle((if (t.task?.high == true) "! " else "") + t.name, done)
+                            ItemTitle((if (t.task?.high == true) "! " else "") + t.name, done, maxLines = Int.MAX_VALUE)
                             Text((if (t.task?.anyDay == true) "Any day this week" else Logic.fmtTime(t.time)) + " · ${t.list}", fontSize = 12.sp, color = GroveColors.Muted)
                         }
                         if (t.task != null) IconButton(onClick = { go(Screen.EditTask(t.id)) }) { Icon(Icons.Filled.Edit, "Edit ${t.name}") }

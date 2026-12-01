@@ -61,9 +61,9 @@ fun CheckMark(checked: Boolean, label: String, square: Boolean, onToggle: () -> 
 }
 
 @Composable
-fun ItemTitle(text: String, done: Boolean, modifier: Modifier = Modifier, size: Int = 16) {
+fun ItemTitle(text: String, done: Boolean, modifier: Modifier = Modifier, size: Int = 16, maxLines: Int = 1) {
     Text(
-        text, modifier = modifier, fontSize = size.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        text, modifier = modifier, fontSize = size.sp, maxLines = maxLines, overflow = TextOverflow.Ellipsis,
         color = if (done) GroveColors.Muted else GroveColors.Text,
         textDecoration = if (done) TextDecoration.LineThrough else TextDecoration.None,
     )

@@ -143,7 +143,7 @@ fun DayScreen(data: AppData, dateKey: String, go: (Screen) -> Unit, back: () -> 
                                     Box(Modifier.width(14.dp))
                                 }
                                 Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
-                                    ItemTitle((if (t.task?.high == true) "! " else "") + t.name, done, size = 15)
+                                    ItemTitle((if (t.task?.high == true) "! " else "") + t.name, done, size = 15, maxLines = Int.MAX_VALUE)
                                     Text("${Logic.fmtTime(t.time)} · ${t.list}", fontSize = 12.sp, color = GroveColors.Muted)
                                 }
                             }

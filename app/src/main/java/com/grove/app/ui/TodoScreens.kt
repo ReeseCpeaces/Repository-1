@@ -109,7 +109,8 @@ fun TodoRow(data: AppData, t: Todo, go: (Screen) -> Unit) {
             })
             PriorityBadge(Todos.priority(t), faded = done, modifier = Modifier.padding(end = 10.dp).clickable { picking = true })
             Column(Modifier.weight(1f).combinedClickable(onClick = { go(Screen.EditTodo(t.id)) }, onLongClick = { picking = true }).padding(vertical = 8.dp)) {
-                ItemTitle(t.name, done)
+                // The whole name, wrapped over as many lines as it needs.
+                ItemTitle(t.name, done, maxLines = Int.MAX_VALUE)
                 val bits = listOfNotNull(
                     t.list.ifEmpty { null },
                     t.due.takeIf { it.isNotEmpty() }?.let { due ->
